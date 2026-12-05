@@ -1,0 +1,16 @@
+
+.calculator {
+    max-width: 350px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.display {
+    height: 75px;
+    font-weight: bold;
+}
+
+.calculator button {
+    height: 60px;
+    font-size: 20px;
+    font-weight: bold;
+}
