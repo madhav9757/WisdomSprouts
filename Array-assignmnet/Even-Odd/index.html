@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Even and Odd Number Filter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h2>4. Even and Odd Number Filter</h2>
+
+    <div class="input-group">
+      <input type="number" id="numberInput" placeholder="Enter a whole number" step="any" />
+      <button id="addBtn" class="btn btn-primary">Add Number</button>
+    </div>
+
+    <p id="errorMsg" class="error-msg"></p>
+
+    <div class="button-group">
+      <button id="showEvenBtn" class="btn btn-success">Show Even</button>
+      <button id="showOddBtn" class="btn btn-warning">Show Odd</button>
+      <button id="clearBtn" class="btn btn-danger">Clear</button>
+    </div>
+
+    <div class="card card-primary">
+      <div class="card-header">Original Array</div>
+      <div id="originalDisplay" class="card-body"></div>
+    </div>
+
+    <div class="results-grid">
+      <div class="card card-success">
+        <div class="card-header">Even Numbers</div>
+        <div id="evenDisplay" class="card-body"></div>
+      </div>
+
+      <div class="card card-warning">
+        <div class="card-header">Odd Numbers</div>
+        <div id="oddDisplay" class="card-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
