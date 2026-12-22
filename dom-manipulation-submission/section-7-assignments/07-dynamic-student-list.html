@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assignment 7: Dynamic Student List</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <a href="../index.html" class="back-link">← All Submissions</a>
+      <span class="badge">Assignment 07 · createElement, appendChild</span>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="row" style="justify-content: space-between;">
+          <div>
+            <h1>Student Directory</h1>
+            <p class="subtitle">Dynamically append new student nodes and filter the roster live.</p>
+          </div>
+          <span id="studentCount" class="badge">0 Students</span>
+        </div>
+      </div>
+
+      <div class="row" style="margin-bottom: 12px;">
+        <input type="text" id="nameInput" placeholder="Student full name" />
+        <input type="text" id="rollInput" placeholder="Roll No (e.g. CS-107)" style="max-width: 150px;" />
+        <select id="branchInput">
+          <option value="Computer Eng">Computer Eng</option>
+          <option value="IT">IT</option>
+          <option value="AI & DS">AI & DS</option>
+          <option value="ENTC">ENTC</option>
+        </select>
+        <button id="addBtn">Add Student</button>
+      </div>
+
+      <div class="row">
+        <input type="text" id="searchInput" placeholder="Filter students by name, roll no, or branch..." />
+      </div>
+
+      <ul id="studentList" class="list"></ul>
+    </div>
+  </div>
+
+  <script>
+    const initialStudents = [
+      { name: "Aarav Deshmukh", roll: "CS-101", branch: "Computer Eng" },
+      { name: "Ananya Kulkarni", roll: "CS-102", branch: "AI & DS" },
+      { name: "Rohan Sharma", roll: "IT-103", branch: "IT" },
+      { name: "Sneha Joshi", roll: "CS-104", branch: "Computer Eng" },
+      { name: "Kabir Verma", roll: "EC-105", branch: "ENTC" },
+      { name: "Meera Nair", roll: "AI-106", branch: "AI & DS" }
+    ];
+
+    const nameInput = document.getElementById("nameInput");
+    const rollInput = document.getElementById("rollInput");
+    const branchInput = document.getElementById("branchInput");
+    const searchInput = document.getElementById("searchInput");
+    const studentList = document.getElementById("studentList");
+    const studentCount = document.getElementById("studentCount");
+
+    function updateCount() {
+      const visible = Array.from(studentList.children).filter((li) => li.style.display !== "none").length;
+      studentCount.textContent = `${visible} / ${studentList.children.length} Students`;
+    }
+
+    function appendStudentNode({ name, roll, branch }) {
+      const li = document.createElement("li");
+      li.dataset.search = `${name} ${roll} ${branch}`.toLowerCase();
+
+      const info = document.createElement("div");
+      const title = document.createElement("div");
+      title.style.fontWeight = "500";
+      title.textContent = name;
+
+      const meta = document.createElement("div");
+      meta.className = "mono";
+      meta.style.fontSize = "12px";
+      meta.style.color = "var(--muted)";
+      meta.textContent = roll;
+
+      info.appendChild(title);
+      info.appendChild(meta);
+
+      const badge = document.createElement("span");
+      badge.className = "badge";
+      badge.textContent = branch;
+
+      li.appendChild(info);
+      li.appendChild(badge);
+      studentList.appendChild(li);
+      updateCount();
+    }
+
+    document.getElementById("addBtn").addEventListener("click", () => {
+      const name = nameInput.value.trim();
+      if (!name) return;
+      const roll = rollInput.value.trim() || `CS-${101 + studentList.children.length}`;
+      appendStudentNode({ name, roll, branch: branchInput.value });
+      nameInput.value = "";
+      rollInput.value = "";
+      nameInput.focus();
+    });
+
+    searchInput.addEventListener("input", () => {
+      const q = searchInput.value.trim().toLowerCase();
+      Array.from(studentList.children).forEach((li) => {
+        li.style.display = li.dataset.search.includes(q) ? "flex" : "none";
+      });
+      updateCount();
+    });
+
+    initialStudents.forEach(appendStudentNode);
+  </script>
+</body>
+</html>

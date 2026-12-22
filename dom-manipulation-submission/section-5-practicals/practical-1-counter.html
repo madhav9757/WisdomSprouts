@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Practical 1: Counter Application</title>
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .counter-display {
+      font-size: 64px;
+      font-weight: 700;
+      text-align: center;
+      padding: 28px 0;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+      transition: color 0.15s ease;
+    }
+    .positive { color: var(--success); }
+    .negative { color: var(--danger); }
+    .log-list {
+      margin-top: 18px;
+      max-height: 160px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .log-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--muted);
+      padding: 6px 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <a href="../index.html" class="back-link">← All Submissions</a>
+      <span class="badge">Practical 01 · DOM & Events</span>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h1>Counter Application</h1>
+        <p class="subtitle">Supports custom step increments, keyboard controls (↑ / ↓ / R), and history.</p>
+      </div>
+
+      <div id="count" class="counter-display mono">0</div>
+
+      <div class="row" style="justify-content: center; margin-bottom: 16px;">
+        <button id="decrement" class="secondary">− Decrease</button>
+        <button id="reset" class="danger">Reset</button>
+        <button id="increment">+ Increase</button>
+      </div>
+
+      <div class="row" style="justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--border);">
+        <div class="row">
+          <span class="subtitle" style="margin: 0;">Step Size:</span>
+          <button class="secondary step-btn active-tab" data-step="1">1</button>
+          <button class="secondary step-btn" data-step="5">5</button>
+          <button class="secondary step-btn" data-step="10">10</button>
+          <button class="secondary step-btn" data-step="25">25</button>
+        </div>
+        <button id="clearLog" class="ghost">Clear Log</button>
+      </div>
+
+      <div id="historyLog" class="log-list"></div>
+    </div>
+  </div>
+
+  <script>
+    let count = 0;
+    let step = 1;
+
+    const countDisplay = document.getElementById("count");
+    const historyLog = document.getElementById("historyLog");
+    const stepButtons = document.querySelectorAll(".step-btn");
+
+    function logAction(action, prev, next) {
+      const item = document.createElement("div");
+      item.className = "log-item mono";
+      const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      item.innerHTML = `<span>${action} (${prev} → ${next})</span><span>${time}</span>`;
+      historyLog.prepend(item);
+      if (historyLog.children.length > 8) historyLog.lastElementChild.remove();
+    }
+
+    function updateDisplay(action, prev) {
+      countDisplay.textContent = count;
+      countDisplay.classList.remove("positive", "negative");
+      if (count > 0) countDisplay.classList.add("positive");
+      if (count < 0) countDisplay.classList.add("negative");
+      logAction(action, prev, count);
+    }
+
+    function increment() {
+      const prev = count;
+      count += step;
+      updateDisplay(`+${step}`, prev);
+    }
+
+    function decrement() {
+      const prev = count;
+      count -= step;
+      updateDisplay(`-${step}`, prev);
+    }
+
+    function reset() {
+      const prev = count;
+      count = 0;
+      updateDisplay("Reset", prev);
+    }
+
+    document.getElementById("increment").addEventListener("click", increment);
+    document.getElementById("decrement").addEventListener("click", decrement);
+    document.getElementById("reset").addEventListener("click", reset);
+    document.getElementById("clearLog").addEventListener("click", () => {
+      historyLog.innerHTML = "";
+    });
+
+    stepButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        step = Number(btn.dataset.step);
+        stepButtons.forEach((b) => b.classList.remove("active-tab"));
+        btn.classList.add("active-tab");
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowUp") increment();
+      if (e.key === "ArrowDown") decrement();
+      if (e.key.toLowerCase() === "r") reset();
+    });
+  </script>
+</body>
+</html>

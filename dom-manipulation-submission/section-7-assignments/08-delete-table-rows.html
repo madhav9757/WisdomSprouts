@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assignment 8: Delete Table Rows</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <div class="container wide">
+    <div class="topbar">
+      <a href="../index.html" class="back-link">← All Submissions</a>
+      <span class="badge">Assignment 08 · Event Delegation, remove()</span>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="row" style="justify-content: space-between;">
+          <div>
+            <h1>Team Roster Table</h1>
+            <p class="subtitle">Single delegated listener on tbody handles row deletion, with undo and full restore.</p>
+          </div>
+          <div class="row">
+            <span id="rowCount" class="badge">8 Rows</span>
+            <button id="undoBtn" class="secondary" disabled>Undo Delete</button>
+            <button id="restoreBtn" class="ghost">Restore All</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <input type="text" id="empName" placeholder="Full Name" />
+        <input type="text" id="empRole" placeholder="Role (e.g. Backend Dev)" />
+        <select id="empDept">
+          <option value="Engineering">Engineering</option>
+          <option value="Design">Design</option>
+          <option value="Infrastructure">Infrastructure</option>
+          <option value="Product">Product</option>
+        </select>
+        <button id="addRowBtn">Add Row</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Member</th>
+              <th>Role</th>
+              <th>Department</th>
+              <th>Status</th>
+              <th style="text-align: right;">Action</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+      <div id="emptyMsg" class="empty-state" style="display: none;">All rows deleted. Click "Restore All" to repopulate.</div>
+    </div>
+  </div>
+
+  <script>
+    const seedRows = [
+      { id: "EMP-01", name: "Aarav Mehta", role: "Frontend Engineer", dept: "Engineering", status: "Active" },
+      { id: "EMP-02", name: "Diya Kapoor", role: "Backend Engineer", dept: "Engineering", status: "Active" },
+      { id: "EMP-03", name: "Rohan Patil", role: "DevOps Specialist", dept: "Infrastructure", status: "Active" },
+      { id: "EMP-04", name: "Nisha Verma", role: "UI/UX Designer", dept: "Design", status: "Active" },
+      { id: "EMP-05", name: "Siddharth Rao", role: "Systems Architect", dept: "Infrastructure", status: "On Leave" },
+      { id: "EMP-06", name: "Priya Menon", role: "Product Manager", dept: "Product", status: "Active" },
+      { id: "EMP-07", name: "Vikram Singh", role: "Security Analyst", dept: "Infrastructure", status: "Active" },
+      { id: "EMP-08", name: "Tanvi Kulkarni", role: "QA Automation Lead", dept: "Engineering", status: "Active" }
+    ];
+
+    const tableBody = document.getElementById("tableBody");
+    const rowCount = document.getElementById("rowCount");
+    const undoBtn = document.getElementById("undoBtn");
+    const emptyMsg = document.getElementById("emptyMsg");
+    const deletedStack = [];
+    let nextId = 9;
+
+    function updateStatus() {
+      const count = tableBody.children.length;
+      rowCount.textContent = `${count} Row${count === 1 ? "" : "s"}`;
+      emptyMsg.style.display = count === 0 ? "block" : "none";
+      undoBtn.disabled = deletedStack.length === 0;
+    }
+
+    function buildRow(data) {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td class="mono" style="color: var(--muted);">${data.id}</td>
+        <td style="font-weight: 500;">${data.name}</td>
+        <td>${data.role}</td>
+        <td><span class="badge">${data.dept}</span></td>
+        <td><span class="badge ${data.status === "Active" ? "success" : ""}">${data.status}</span></td>
+        <td style="text-align: right;">
+          <button class="danger delete-row" style="padding: 5px 10px; font-size: 12px;">Delete</button>
+        </td>
+      `;
+      return tr;
+    }
+
+    function renderSeed() {
+      tableBody.innerHTML = "";
+      deletedStack.length = 0;
+      seedRows.forEach((row) => tableBody.appendChild(buildRow(row)));
+      updateStatus();
+    }
+
+    // Event Delegation on tbody
+    tableBody.addEventListener("click", (event) => {
+      if (event.target.classList.contains("delete-row")) {
+        const row = event.target.closest("tr");
+        deletedStack.push(row);
+        row.remove();
+        updateStatus();
+      }
+    });
+
+    undoBtn.addEventListener("click", () => {
+      const lastRow = deletedStack.pop();
+      if (lastRow) {
+        tableBody.appendChild(lastRow);
+        updateStatus();
+      }
+    });
+
+    document.getElementById("restoreBtn").addEventListener("click", renderSeed);
+
+    document.getElementById("addRowBtn").addEventListener("click", () => {
+      const name = document.getElementById("empName").value.trim();
+      const role = document.getElementById("empRole").value.trim();
+      const dept = document.getElementById("empDept").value;
+      if (!name || !role) return;
+
+      const id = `EMP-${String(nextId++).padStart(2, "0")}`;
+      tableBody.appendChild(buildRow({ id, name, role, dept, status: "Active" }));
+      document.getElementById("empName").value = "";
+      document.getElementById("empRole").value = "";
+      updateStatus();
+    });
+
+    renderSeed();
+  </script>
+</body>
+</html>

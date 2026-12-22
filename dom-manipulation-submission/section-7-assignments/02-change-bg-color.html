@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assignment 2: Background Color Switcher</title>
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .swatch-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: left;
+    }
+    .swatch-btn.selected {
+      border-color: #ffffff;
+    }
+    .color-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <a href="../index.html" class="back-link">← All Submissions</a>
+      <span class="badge">Assignment 02 · element.style</span>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="row" style="justify-content: space-between;">
+          <div>
+            <h1>Background Theme Switcher</h1>
+            <p class="subtitle">Pick from 8 curated surface colors, generate a random hex, or pick your own.</p>
+          </div>
+          <span id="currentHex" class="badge mono">#0A0A0B</span>
+        </div>
+      </div>
+
+      <div id="swatchGrid" class="swatch-grid"></div>
+
+      <div class="row" style="padding-top: 14px; border-top: 1px solid var(--border); justify-content: space-between;">
+        <div class="row">
+          <input type="color" id="colorPicker" value="#0a0a0b" style="width: 44px; height: 38px; padding: 2px; cursor: pointer;" />
+          <button id="randomColor" class="secondary">Random Hex</button>
+        </div>
+        <button id="resetBg" class="ghost">Reset Default</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const palettes = [
+      { name: "Obsidian", hex: "#0a0a0b" },
+      { name: "Midnight", hex: "#0f172a" },
+      { name: "Deep Forest", hex: "#052e16" },
+      { name: "Crimson Dark", hex: "#3b0a14" },
+      { name: "Royal Indigo", hex: "#1e1b4b" },
+      { name: "Charcoal Slate", hex: "#1e293b" },
+      { name: "Warm Espresso", hex: "#271c19" },
+      { name: "Soft Ivory", hex: "#f4f4f0" }
+    ];
+
+    const swatchGrid = document.getElementById("swatchGrid");
+    const currentHex = document.getElementById("currentHex");
+    const colorPicker = document.getElementById("colorPicker");
+
+    function applyBackground(hex) {
+      document.body.style.backgroundColor = hex;
+      currentHex.textContent = hex.toUpperCase();
+      colorPicker.value = hex;
+
+      document.querySelectorAll(".swatch-btn").forEach((btn) => {
+        btn.classList.toggle("selected", btn.dataset.hex.toLowerCase() === hex.toLowerCase());
+      });
+    }
+
+    palettes.forEach((p) => {
+      const btn = document.createElement("button");
+      btn.className = "swatch-btn";
+      btn.dataset.hex = p.hex;
+      btn.innerHTML = `
+        <span class="color-dot" style="background: ${p.hex};"></span>
+        <div>
+          <div style="font-size: 13px; font-weight: 500;">${p.name}</div>
+          <div class="mono" style="font-size: 11px; color: var(--muted);">${p.hex}</div>
+        </div>
+      `;
+      btn.addEventListener("click", () => applyBackground(p.hex));
+      swatchGrid.appendChild(btn);
+    });
+
+    colorPicker.addEventListener("input", (e) => applyBackground(e.target.value));
+
+    document.getElementById("randomColor").addEventListener("click", () => {
+      const hex = "#" + Math.floor(Math.random() * 16777215).toString(16).padStart(6, "0");
+      applyBackground(hex);
+    });
+
+    document.getElementById("resetBg").addEventListener("click", () => applyBackground("#0a0a0b"));
+
+    applyBackground("#0a0a0b");
+  </script>
+</body>
+</html>

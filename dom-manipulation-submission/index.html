@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DOM Manipulation Submission Hub</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .nav-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .nav-card:hover {
+      border-color: #71717a;
+      transform: translateY(-2px);
+    }
+    .nav-card-title {
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .nav-card-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .section-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container wide">
+    <div style="margin-bottom: 32px;">
+      <span class="badge">JavaScript DOM Manipulation</span>
+      <h1 style="font-size: 28px; margin-top: 10px;">Section 5 & 7 Submissions</h1>
+      <p class="subtitle">12 interactive DOM projects built with vanilla HTML, CSS, and JavaScript.</p>
+    </div>
+
+    <div class="section-title">Section 5 — Practical Projects (2)</div>
+    <div class="nav-grid">
+      <a class="nav-card" href="section-5-practicals/practical-1-counter.html">
+        <span class="badge">Practical 01</span>
+        <div class="nav-card-title">Counter Application</div>
+        <div class="nav-card-desc">Custom steps, keyboard shortcuts, and live action log.</div>
+      </a>
+      <a class="nav-card" href="section-5-practicals/practical-2-todo-list.html">
+        <span class="badge">Practical 02</span>
+        <div class="nav-card-title">To-Do List (Event Delegation)</div>
+        <div class="nav-card-desc">Pre-loaded tasks with delegated toggle & delete actions.</div>
+      </a>
+    </div>
+
+    <div class="section-title">Section 7 — Practice Assignments (10)</div>
+    <div class="nav-grid">
+      <a class="nav-card" href="section-7-assignments/01-change-heading.html">
+        <span class="badge">Assignment 01</span>
+        <div class="nav-card-title">Change Heading Text</div>
+        <div class="nav-card-desc">6 preset headlines + custom heading updater.</div>
+      </a>
+      <a class="nav-card" href="section-7-assignments/02-change-bg-color.html">
+        <span class="badge">Assignment 02</span>
+        <div class="nav-card-title">Background Theme Switcher</div>
+        <div class="nav-card-desc">8 curated palettes, hex readout & random generator.</div>
+      </a>
+      <a class="nav-card" href="section-7-assignments/03-show-hide-password.html">
+        <span class="badge">Assignment 03</span>
+        <div class="nav-card-title">Show / Hide Password</div>
+        <div class="nav-card-desc">Live strength meter, rules checklist & generator.</div>
+      </a>
+      <a class="nav-card" href="section-7-assignments/04-live-char-count.html">
+        <span class="badge">Assignment 04</span>
+        <div class="nav-card-title">Live Character & Text Counter</div>
+        <div class="nav-card-desc">Chars, words, sentences, read time & limit meter.</div>
+      </a>
+      <a class="nav-card" href="section-7-assignments/05-change-image.html">
+        <span class="badge">Assignment 05</span>
+        <div class="nav-card-title">Image Gallery Switcher</div>
+        <div class="nav-card-desc">6 curated scenes, thumbnails & metadata via setAttribute.</div>
+      </a>
+      <a class="nav-card" href="section-7-assignments/06-toggle-css-classes.html">
+        <span class="badge">Assignment 06</span>
+        <div class="nav-card-title">CSS ClassList Playground</div>
+        <div class="nav-card-desc">6 toggleable utility classes with live classList inspector.</div>
+      </a>
+      <a class="nav-card" href="section-7-assignments/07-dynamic-student-list.html">
+        <span class="badge">Assignment 07</span>
+        <div class="nav-card-title">Dynamic Student Directory</div>
+        <div class="nav-card-desc">6 initial records, live filter & dynamic row creation.</div>
+      </a>
+      <a class="nav-card" href="section-7-assignments/08-delete-table-rows.html">
+        <span class="badge">Assignment 08</span>
+        <div class="nav-card-title">Table Row Manager</div>
+        <div class="nav-card-desc">8 records, delegated deletion, undo & restore all.</div>
+      </a>
+      <a class="nav-card" href="section-7-assignments/09-simple-calculator.html">
+        <span class="badge">Assignment 09</span>
+        <div class="nav-card-title">Interactive Calculator</div>
+        <div class="nav-card-desc">Full keypad, keyboard support & calculation history.</div>
+      </a>
+      <a class="nav-card" href="section-7-assignments/10-complete-todo-list.html">
+        <span class="badge">Assignment 10</span>
+        <div class="nav-card-title">Complete Task Manager</div>
+        <div class="nav-card-desc">Categories, filters, progress bar & localStorage sync.</div>
+      </a>
+    </div>
+  </div>
+</body>
+</html>

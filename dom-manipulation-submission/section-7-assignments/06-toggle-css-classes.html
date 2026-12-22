@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assignment 6: Add & Remove CSS Classes</title>
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .preview-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 28px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      transition: all 0.25s ease;
+    }
+    .style-gradient {
+      background: linear-gradient(135deg, #1e1b4b, #0f172a, #064e3b);
+    }
+    .style-border {
+      border: 2px solid #3b82f6;
+    }
+    .style-glow {
+      box-shadow: 0 0 28px rgba(59, 130, 246, 0.35);
+    }
+    .style-pill {
+      border-radius: 28px;
+    }
+    .style-uppercase {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .style-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <a href="../index.html" class="back-link">← All Submissions</a>
+      <span class="badge">Assignment 06 · classList</span>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h1>CSS ClassList Playground</h1>
+        <p class="subtitle">Toggle individual utility classes and inspect the live classList attribute.</p>
+      </div>
+
+      <div id="targetBox" class="preview-box">
+        <h2 style="margin-bottom: 6px;">Interactive Element Preview</h2>
+        <p style="color: var(--muted); font-size: 14px;">
+          Every button below manipulates this element using classList.add(), remove(), and toggle().
+        </p>
+      </div>
+
+      <div style="margin-bottom: 16px;">
+        <div class="stat-label" style="margin-bottom: 8px;">Active Classes:</div>
+        <div id="activeClassList" class="row"></div>
+      </div>
+
+      <div id="controls" class="grid-3" style="margin-bottom: 16px;"></div>
+
+      <div class="row" style="padding-top: 14px; border-top: 1px solid var(--border);">
+        <button id="addAll">Add All Classes</button>
+        <button id="removeAll" class="danger">Remove All Classes</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const classOptions = [
+      { cls: "style-gradient", label: "Gradient Fill" },
+      { cls: "style-border", label: "Accent Border" },
+      { cls: "style-glow", label: "Outer Glow" },
+      { cls: "style-pill", label: "Soft Radius" },
+      { cls: "style-uppercase", label: "Uppercase" },
+      { cls: "style-mono", label: "Monospace" }
+    ];
+
+    const targetBox = document.getElementById("targetBox");
+    const controls = document.getElementById("controls");
+    const activeClassList = document.getElementById("activeClassList");
+
+    function syncUI() {
+      activeClassList.innerHTML = "";
+      Array.from(targetBox.classList).forEach((cls) => {
+        const badge = document.createElement("span");
+        badge.className = cls === "preview-box" ? "badge" : "badge success";
+        badge.textContent = `.${cls}`;
+        activeClassList.appendChild(badge);
+      });
+
+      document.querySelectorAll("[data-cls]").forEach((btn) => {
+        const isActive = targetBox.classList.contains(btn.dataset.cls);
+        btn.className = isActive ? "active-tab" : "secondary";
+      });
+    }
+
+    classOptions.forEach((opt) => {
+      const btn = document.createElement("button");
+      btn.dataset.cls = opt.cls;
+      btn.className = "secondary";
+      btn.textContent = opt.label;
+      btn.addEventListener("click", () => {
+        targetBox.classList.toggle(opt.cls);
+        syncUI();
+      });
+      controls.appendChild(btn);
+    });
+
+    document.getElementById("addAll").addEventListener("click", () => {
+      classOptions.forEach((opt) => targetBox.classList.add(opt.cls));
+      syncUI();
+    });
+
+    document.getElementById("removeAll").addEventListener("click", () => {
+      classOptions.forEach((opt) => targetBox.classList.remove(opt.cls));
+      syncUI();
+    });
+
+    syncUI();
+  </script>
+</body>
+</html>

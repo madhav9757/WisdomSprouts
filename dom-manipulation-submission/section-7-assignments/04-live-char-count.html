@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assignment 4: Live Character Count</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <a href="../index.html" class="back-link">← All Submissions</a>
+      <span class="badge">Assignment 04 · input, textContent</span>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="row" style="justify-content: space-between;">
+          <div>
+            <h1>Live Text & Character Analyzer</h1>
+            <p class="subtitle">Real-time character, word, sentence, and reading time breakdown.</p>
+          </div>
+          <span id="limitBadge" class="badge mono">0 / 280</span>
+        </div>
+      </div>
+
+      <textarea id="textInput" rows="5" placeholder="Start typing or load sample text..." style="width: 100%; resize: vertical;"></textarea>
+
+      <div class="progress-track" style="margin-bottom: 16px;">
+        <div id="limitBar" class="progress-fill"></div>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 16px;">
+        <div class="stat-box">
+          <div class="stat-label">Characters</div>
+          <div id="charCount" class="stat-value">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">No Spaces</div>
+          <div id="noSpaceCount" class="stat-value">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Words</div>
+          <div id="wordCount" class="stat-value">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Sentences</div>
+          <div id="sentenceCount" class="stat-value">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Remaining</div>
+          <div id="remainingCount" class="stat-value">280</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Read Time</div>
+          <div id="readTime" class="stat-value">0s</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <button id="sampleBtn" class="secondary">Load Sample Text</button>
+        <button id="clearBtn" class="danger">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MAX_CHARS = 280;
+    const textInput = document.getElementById("textInput");
+    const charCount = document.getElementById("charCount");
+    const noSpaceCount = document.getElementById("noSpaceCount");
+    const wordCount = document.getElementById("wordCount");
+    const sentenceCount = document.getElementById("sentenceCount");
+    const remainingCount = document.getElementById("remainingCount");
+    const readTime = document.getElementById("readTime");
+    const limitBadge = document.getElementById("limitBadge");
+    const limitBar = document.getElementById("limitBar");
+
+    function analyze() {
+      const text = textInput.value;
+      const chars = text.length;
+      const noSpaces = text.replace(/\s/g, "").length;
+      const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+      const sentences = text.trim() ? text.split(/[.!?]+/).filter((s) => s.trim().length > 0).length : 0;
+      const remaining = MAX_CHARS - chars;
+      const seconds = Math.ceil((words / 200) * 60);
+
+      charCount.textContent = chars;
+      noSpaceCount.textContent = noSpaces;
+      wordCount.textContent = words;
+      sentenceCount.textContent = sentences;
+      remainingCount.textContent = remaining;
+      readTime.textContent = `${seconds}s`;
+      limitBadge.textContent = `${chars} / ${MAX_CHARS}`;
+
+      const pct = Math.min((chars / MAX_CHARS) * 100, 100);
+      limitBar.style.width = `${pct}%`;
+      limitBar.style.backgroundColor = remaining < 0 ? "#ef4444" : remaining < 40 ? "#f59e0b" : "#ffffff";
+      remainingCount.style.color = remaining < 0 ? "#ef4444" : "var(--text)";
+    }
+
+    textInput.addEventListener("input", analyze);
+
+    document.getElementById("sampleBtn").addEventListener("click", () => {
+      textInput.value =
+        "The Document Object Model represents an HTML page as a structured tree of nodes. With JavaScript, you can read user input, transform content instantly, and react to events without reloading the page.";
+      analyze();
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      textInput.value = "";
+      analyze();
+    });
+
+    analyze();
+  </script>
+</body>
+</html>

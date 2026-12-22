@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assignment 1: Change Heading Text</title>
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .hero-preview {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px 24px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    #heading {
+      font-size: 28px;
+      line-height: 1.3;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <a href="../index.html" class="back-link">← All Submissions</a>
+      <span class="badge">Assignment 01 · getElementById, textContent</span>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h1>Dynamic Heading Switcher</h1>
+        <p class="subtitle">Cycle through preset headings, pick one directly, or enter your own.</p>
+      </div>
+
+      <div class="hero-preview">
+        <span id="presetIndex" class="badge" style="margin-bottom: 12px;">Preset 1 / 6</span>
+        <h1 id="heading">Welcome to JavaScript DOM Manipulation</h1>
+      </div>
+
+      <div class="row" style="margin-bottom: 16px;">
+        <button id="nextBtn">Next Preset</button>
+        <button id="randomBtn" class="secondary">Random Preset</button>
+        <button id="resetBtn" class="ghost">Reset</button>
+      </div>
+
+      <div class="row" style="margin-bottom: 18px;">
+        <input type="text" id="customInput" placeholder="Type a custom heading..." />
+        <button id="applyCustom" class="secondary">Apply Text</button>
+      </div>
+
+      <div id="presetChips" class="row"></div>
+    </div>
+  </div>
+
+  <script>
+    const presets = [
+      "Welcome to JavaScript DOM Manipulation",
+      "The Browser Turns HTML Into a Live Tree",
+      "Select Elements Fast With querySelector",
+      "Update Text Safely Using textContent",
+      "Build Responsive Interfaces With Event Listeners",
+      "Master Vanilla JS Before Any Framework"
+    ];
+
+    let currentIndex = 0;
+    const heading = document.getElementById("heading");
+    const presetIndex = document.getElementById("presetIndex");
+    const customInput = document.getElementById("customInput");
+    const presetChips = document.getElementById("presetChips");
+
+    function setHeading(index) {
+      currentIndex = index;
+      heading.textContent = presets[index];
+      presetIndex.textContent = `Preset ${index + 1} / ${presets.length}`;
+      renderChips();
+    }
+
+    function renderChips() {
+      presetChips.innerHTML = "";
+      presets.forEach((text, i) => {
+        const btn = document.createElement("button");
+        btn.className = i === currentIndex ? "active-tab" : "secondary";
+        btn.style.fontSize = "12px";
+        btn.textContent = `#${i + 1}`;
+        btn.title = text;
+        btn.addEventListener("click", () => setHeading(i));
+        presetChips.appendChild(btn);
+      });
+    }
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      setHeading((currentIndex + 1) % presets.length);
+    });
+
+    document.getElementById("randomBtn").addEventListener("click", () => {
+      let next = Math.floor(Math.random() * presets.length);
+      if (next === currentIndex) next = (next + 1) % presets.length;
+      setHeading(next);
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => setHeading(0));
+
+    document.getElementById("applyCustom").addEventListener("click", () => {
+      const value = customInput.value.trim();
+      if (!value) return;
+      heading.textContent = value;
+      presetIndex.textContent = "Custom Heading";
+      customInput.value = "";
+    });
+
+    renderChips();
+  </script>
+</body>
+</html>
