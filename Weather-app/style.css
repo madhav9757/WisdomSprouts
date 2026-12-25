@@ -1,0 +1,226 @@
+:root {
+    --bs-body-bg: #0a0a0b;
+    --bs-body-color: #fafafa;
+    --bs-secondary-color: #a1a1aa;
+    --bs-border-color: #27272a;
+    --bs-font-sans-serif: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --bs-danger-bg-subtle: rgba(239, 68, 68, 0.12);
+    --bs-danger-border-subtle: rgba(239, 68, 68, 0.3);
+    --bs-danger-text-emphasis: #fca5a5;
+    --surface: #121215;
+    --surface-2: #1a1a1f;
+    --border-hover: #3f3f46;
+}
+
+.app-shell {
+    max-width: 760px;
+}
+
+.card {
+    background-color: var(--surface);
+    border-color: var(--bs-border-color);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.badge {
+    background-color: var(--surface-2);
+    font-size: 11px;
+}
+
+.brand {
+    letter-spacing: -0.02em;
+}
+
+.icon {
+    display: block;
+    flex-shrink: 0;
+}
+
+.icon-brand { width: 20px; height: 20px; }
+.icon-sm { width: 15px; height: 15px; }
+.icon-xs { width: 14px; height: 14px; }
+.icon-muted { opacity: 0.65; }
+
+.btn-dark {
+    background-color: var(--surface-2);
+    border-color: var(--bs-border-color);
+}
+
+.btn-dark:hover {
+    background-color: #222228;
+    border-color: var(--border-hover);
+}
+
+.unit-toggle {
+    background-color: var(--surface);
+    padding: 2px;
+}
+
+.unit-btn {
+    border: none;
+    border-radius: 6px !important;
+    color: var(--bs-secondary-color);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 5px 10px;
+}
+
+.unit-btn.active {
+    background-color: #fff;
+    color: #09090b;
+}
+
+.search-icon {
+    position: absolute;
+    left: 13px;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.search-input {
+    background-color: var(--bs-body-bg);
+    border-color: var(--bs-border-color);
+    padding: 9px 36px 9px 38px;
+    font-size: 14px;
+}
+
+.search-input:focus {
+    background-color: var(--bs-body-bg);
+    border-color: #71717a;
+    box-shadow: none;
+}
+
+.clear-btn {
+    position: absolute;
+    right: 6px;
+    padding: 5px;
+    border: none;
+    opacity: 0.65;
+}
+
+.clear-btn:hover {
+    background-color: var(--surface-2);
+    opacity: 1;
+}
+
+.suggestions-dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background-color: var(--surface);
+    border-color: var(--border-hover) !important;
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+.suggestions-dropdown .list-group-item {
+    background-color: transparent;
+    color: var(--bs-body-color);
+    border-color: var(--bs-border-color);
+    cursor: pointer;
+}
+
+.suggestions-dropdown .list-group-item-action:hover,
+.suggestions-dropdown .list-group-item-action.active {
+    background-color: var(--surface-2);
+    color: var(--bs-body-color);
+}
+
+.city-chip {
+    background-color: var(--bs-body-bg);
+    border: 1px solid var(--bs-border-color);
+    color: var(--bs-secondary-color);
+    font-size: 12px;
+    padding: 3px 11px;
+}
+
+.city-chip:hover {
+    background-color: var(--surface-2);
+    border-color: var(--border-hover);
+    color: var(--bs-body-color);
+}
+
+.hero-icon-wrap {
+    width: 72px;
+    height: 72px;
+    place-items: center;
+    background-color: var(--bs-body-bg);
+}
+
+.hero-icon {
+    width: 38px;
+    height: 38px;
+}
+
+.hero-temp {
+    font-size: 64px;
+    line-height: 1;
+    letter-spacing: -0.04em;
+}
+
+.stat-box,
+.hourly-item,
+.weekly-item {
+    background-color: var(--bs-body-bg);
+    transition: border-color 0.15s ease;
+}
+
+.stat-box:hover,
+.hourly-item:hover,
+.weekly-item:hover {
+    border-color: var(--border-hover) !important;
+}
+
+.hourly-item.now {
+    background-color: var(--surface-2);
+    border-color: var(--border-hover) !important;
+}
+
+.hourly-icon {
+    width: 22px;
+    height: 22px;
+}
+
+.weekly-item {
+    display: grid;
+    grid-template-columns: 96px 28px 1fr 90px 88px;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+}
+
+.weekly-icon {
+    width: 20px;
+    height: 20px;
+    justify-self: center;
+}
+
+.temp-bar-track {
+    position: relative;
+    height: 5px;
+    background-color: var(--surface-2);
+}
+
+.temp-bar-fill {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, #71717a, #fafafa);
+    border-radius: 999px;
+}
+
+@media (max-width: 575.98px) {
+    .hero-temp {
+        font-size: 52px;
+    }
+
+    .weekly-item {
+        grid-template-columns: 76px 24px 1fr 78px;
+    }
+
+    .temp-bar-track {
+        display: none;
+    }
+}
